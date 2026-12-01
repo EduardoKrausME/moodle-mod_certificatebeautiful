@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.2.23 - 2026-11-24
+
+- Corrected Moodle Code Checker violations in certificate data-info classes, including import formatting and narrowly scoped exception-handler suppressions for unavailable course module records.
+- Updated release metadata.
+
+**Comparison:** [3.2.22...3.2.23](https://github.com/EduardoKrausME/moodle-mod_certificatebeautiful/compare/3.2.22...3.2.23)
+
 ## 3.2.22 - 2026-11-21
 
 - Added certificate data validation and regression tests.
