@@ -53,6 +53,10 @@ class certificateissue extends help_base {
             ["key" => "name", "label" => get_string("name", "certificatebeautifuldatainfo_certificateissue")],
             ["key" => "description", "label" => get_string("description", "certificatebeautifuldatainfo_certificateissue")],
             ["key" => "timecreated", "label" => get_string("timecreated", "certificatebeautifuldatainfo_certificateissue")],
+            [
+                "key" => "timecreated_raw",
+                "label" => get_string("timecreated_raw", "certificatebeautifuldatainfo_certificateissue"),
+            ],
             ["key" => "code", "label" => get_string("code", "certificatebeautifuldatainfo_certificateissue")],
             ["key" => "codelink", "label" => get_string("codelink", "certificatebeautifuldatainfo_certificateissue")],
             ["key" => "url", "label" => get_string("url", "certificatebeautifuldatainfo_certificateissue")],
@@ -71,12 +75,14 @@ class certificateissue extends help_base {
     public static function get_data($certificatebeautiful, $issue) {
         global $CFG;
 
+        $issue = clone $issue;
         $issue->description = str_replace("\n", "<br>", trim($certificatebeautiful->description));
         $issue->url = "{$CFG->wwwroot}/mod/certificatebeautiful/v/?code={$issue->code}";
         $issue->page = "{$CFG->wwwroot}/mod/certificatebeautiful/v/";
         $issue->codelink = "<a href=\"{$issue->url}\">{$issue->code}</a>";
 
-        $issue->timecreated = userdate($issue->timecreated);
+        $issue->timecreated_raw = (int)$issue->timecreated;
+        $issue->timecreated = userdate($issue->timecreated_raw);
 
         return self::base_get_data(self::table_structure(), $issue);
     }

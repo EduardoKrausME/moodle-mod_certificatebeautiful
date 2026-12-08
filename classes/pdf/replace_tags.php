@@ -82,19 +82,19 @@ class replace_tags {
     public function set_html($html) {
 
         // Remove qualquer HTML nas variáveis.
-        $html = preg_replace_callback('/\{.*?\$.*?}/', function ($matches) {
+        $html = preg_replace_callback('/\{[^{}]*?\$[^{}]*?\}/s', function ($matches) {
             $data = $matches[0];
             $data = strip_tags($data);
             $data = preg_replace('/\s+/', "", $data);
             return $data;
         }, $html);
 
-        // Remove qualquer HTML nas funções.
-        $html = preg_replace_callback('/\{.*?\{.*?}.*?}/', function ($matches) {
-            $data = $matches[0];
-            $data = strip_tags($data);
-            $data = preg_replace('/\s+/', "", $data);
-            return $data;
+        // Remove HTML and normalise function syntax without removing spaces from date formats.
+        $html = preg_replace_callback('/\{\s*\{.*?\}\s*\}/s', function ($matches) {
+            $data = strip_tags($matches[0]);
+            $data = preg_replace('/^\{\s*\{\s*(\w+)\s*\(/', '{{$1(', $data);
+            $data = preg_replace('/\)\s*\}\s*\}$/', ')}}', $data);
+            return preg_replace('/\b(time|now)\s*\(\s*\)/', '$1()', $data);
         }, $html);
 
         $this->page->htmldata = $html;

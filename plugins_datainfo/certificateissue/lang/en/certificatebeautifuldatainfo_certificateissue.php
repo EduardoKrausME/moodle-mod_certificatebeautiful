@@ -32,4 +32,5 @@ $string['page'] = 'Certificate validation PAGE';
 $string['pluginname'] = 'Certificate data';
 $string['privacy:metadata'] = 'The "Certificate data" plugin does not store any personal data.';
 $string['timecreated'] = 'Certificate creation date.';
+$string['timecreated_raw'] = 'Certificate creation date (UNIX timestamp).';
 $string['url'] = 'Certificate validation URL';
