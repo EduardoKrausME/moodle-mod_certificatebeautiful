@@ -379,7 +379,7 @@
         <licenseversion></licenseversion>
     </library>
     <library>
-        <location>classes/pdf/vendor</location>
+        <location>classes/pdf/libs</location>
         <name>mPDF</name>
         <version>^8</version>
         <license>GPL-2.0-only</license>
