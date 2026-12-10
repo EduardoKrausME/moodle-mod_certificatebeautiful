@@ -259,5 +259,26 @@ function xmldb_certificatebeautiful_upgrade($oldversion) {
         upgrade_mod_savepoint(true, 2026081200, "certificatebeautiful");
     }
 
+    if ($oldversion < 2026121000) {
+        // Repair escaped course names in stored certificate descriptions.
+        $select = $DB->sql_like("description", ":placeholder", false);
+        $params = ["placeholder" => "%\$COURSE->fullname}%"];
+        $records = $DB->get_recordset_select("certificatebeautiful", $select, $params, "", "id, description, timemodified");
+
+        foreach ($records as $record) {
+            $description = preg_replace('/\{\\\\+(?=\$COURSE->fullname\})/i', "{", $record->description);
+            if ($description !== $record->description) {
+                $DB->update_record("certificatebeautiful", (object)[
+                    "id" => $record->id,
+                    "description" => $description,
+                    "timemodified" => max(time(), $record->timemodified + 1),
+                ]);
+            }
+        }
+        $records->close();
+
+        upgrade_mod_savepoint(true, 2026121000, "certificatebeautiful");
+    }
+
     return true;
 }
