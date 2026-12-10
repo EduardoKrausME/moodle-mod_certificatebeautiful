@@ -50,7 +50,7 @@ class page_pdf {
     public function __construct() {
         global $CFG;
 
-        require_once(__DIR__ . "/vendor/autoload.php");
+        require_once(__DIR__ . "/libs/autoload.php");
         require_once("{$CFG->dirroot}/mod/certificatebeautiful/classes/fonts/font_util.php");
         require_once("{$CFG->dirroot}/mod/certificatebeautiful/classes/pdf/replace_tags.php");
     }

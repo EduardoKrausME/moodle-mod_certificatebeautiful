@@ -1,5 +1,8 @@
 {
-    "require" : {
+    "require": {
         "mpdf/mpdf": "^8.2"
+    },
+    "config": {
+        "vendor-dir": "libs"
     }
 }
